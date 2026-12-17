@@ -2,14 +2,17 @@
 
 #include <Arduino.h>
 
-#define TABLE_5G8_SIZE      80
+#define TABLE_5G8_SIZE      56
 #define TABLE_6G_SIZE       32
 #define TABLE_3G3_SIZE      64
 #define TABLE_7G2_SIZE      104
 #define TABLE_8G_SIZE       80
+#define TABLE_9G_SIZE       80
 #define TABLE_4G5_SIZE      56
 #define TABLE_PEAK35_SIZE   64
 #define TABLE_MAX_SIZE      TABLE_7G2_SIZE
+
+const char bands5G8[7] = {'A', 'B', 'E', 'F', 'R', 'L', 'X'};
 
 const uint16_t table5G8[TABLE_5G8_SIZE] = {
     5865, 5845, 5825, 5805, 5785, 5765, 5745, 5725, // A
@@ -19,10 +22,9 @@ const uint16_t table5G8[TABLE_5G8_SIZE] = {
     5658, 5695, 5732, 5769, 5806, 5843, 5880, 5917, // R
     5362, 5399, 5436, 5473, 5510, 5547, 5584, 5621, // L
     4990, 5020, 5050, 5080, 5110, 5140, 5170, 5200, // X
-    4870, 4885, 4900, 4915, 4930, 4945, 4960, 4975, // j
-    4840, 4850, 4860, 4870, 4880, 4890, 4900, 4910, // k
-    4920, 4930, 4940, 4950, 4960, 4970, 4980, 4990  // l
 };
+
+const char bands6G[4] = {'a', 'b', 'c', 'd'};
 
 const uint16_t table6G[TABLE_6G_SIZE] = {
     6010, 6020, 6030, 6040, 6050, 6060, 6070, 6080, // a
@@ -30,6 +32,8 @@ const uint16_t table6G[TABLE_6G_SIZE] = {
     5915, 5935, 5950, 5960, 5970, 5980, 5990, 6000, // c
     6250, 6260, 6270, 6280, 6290, 6300, 6310, 6320  // d
 };
+
+const char bands7G2[13] = {'A', 'B', 'E', 'F', 'R', 'P', 'H', 'U', 'c', 'd', 'J', 'L', 'S'};
 
 const uint16_t table7G2[TABLE_7G2_SIZE] = {
     6110, 6130, 6150, 6170, 6190, 6210, 6230, 6250, // A
@@ -47,6 +51,8 @@ const uint16_t table7G2[TABLE_7G2_SIZE] = {
     7860, 7880, 7900, 7920, 7940, 7960, 7980, 8000  // S
 };
 
+const char bands8G[10] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'};
+
 const uint16_t table8G[TABLE_8G_SIZE] = {
     7200, 7220, 7240, 7260, 7280, 7300, 7320, 7340, // a
     7360, 7380, 7400, 7420, 7440, 7460, 7480, 7500, // b
@@ -60,6 +66,18 @@ const uint16_t table8G[TABLE_8G_SIZE] = {
     8660, 8680, 8700, 8720, 8740, 8760, 8780, 8800  // j
 };
 
+const char bands9G[10] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'r'};
+
+const uint16_t table9G[TABLE_9G_SIZE] = {
+    8020, 8040, 8060, 8080, 8100, 8120, 8140, 8160, // a
+    8180, 8200, 8220, 8240, 8260, 8280, 8300, 8320, // b
+    8340, 8360, 8380, 8400, 8420, 8440, 8460, 8480, // e
+    8500, 8520, 8540, 8560, 8580, 8600, 8620, 8640, // f
+    8660, 8680, 8700, 8720, 8740, 8760, 8780, 8800  // r
+};
+
+const char bands4G5[7] = {'M', 'S', 'V', 'P', 'P', 'H', 'U'};
+
 const uint16_t table4G5[TABLE_4G5_SIZE] = {
     4200, 4300, 4400, 4500, 4600, 4700, 4800, 4900, // M
     4215, 4308, 4415, 4515, 4615, 4715, 4815, 4915, // S
@@ -69,6 +87,8 @@ const uint16_t table4G5[TABLE_4G5_SIZE] = {
     4470, 4500, 4530, 4560, 4590, 4620, 4650, 4680, // tH
     4710, 4740, 4770, 4812, 4839, 4872, 4911, 4938  // tU
 };
+
+const char bands3G3[8] = {'A', 'B', 'E', 'F', 'R', 'P', 'H', 'U'};
 
 const uint16_t tablePeak35[TABLE_PEAK35_SIZE] {
     3000, 3030, 3060, 3090, 3120, 3150, 3180, 3210, // A

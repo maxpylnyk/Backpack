@@ -43,10 +43,14 @@
   #include "rushfpv_6G1.h"
 #elif defined(RUSHFPV_7G2_BACKPACK)
   #include "rushfpv_7G2.h"
+#elif defined(RUSHFPV_5G8_DUAL_BACKPACK)
+  #include "rush_vrx.h"
 #elif defined(THOR67_BACKPACK)
   #include "thor67.h"
 #elif defined(THOR78_BACKPACK)
   #include "thor78.h"
+#elif defined(THOR89_BACKPACK)
+  #include "thor89.h"
 #elif defined(DEC1_SPOT_4G5_BACKPACK)
   #include "dec1_spot_4G5.h"
 #elif defined(STEADYVIEW_BACKPACK)
@@ -79,7 +83,7 @@
   #define VRX_UART_BAUD  460800
 #endif
 
-#if defined(RX3364_BACKPACK) | defined(FS6075_BACKPACK) | defined(SK7200_BACKPACK) | defined(RUSHFPV_3G3_BACKPACK) | defined(RUSHFPV_3G8_BACKPACK) | defined(RUSHFPV_6G1_BACKPACK) | defined(RUSHFPV_7G2_BACKPACK) | defined(DEC1_SPOT_4G5_BACKPACK) | defined(THOR78_BACKPACK)
+#if defined(RX3364_BACKPACK) | defined(FS6075_BACKPACK) | defined(SK7200_BACKPACK) | defined(RUSHFPV_3G3_BACKPACK) | defined(RUSHFPV_3G8_BACKPACK) | defined(RUSHFPV_6G1_BACKPACK) | defined(RUSHFPV_7G2_BACKPACK) | defined(DEC1_SPOT_4G5_BACKPACK) | defined(THOR67_BACKPACK) | defined(THOR78_BACKPACK) | defined(THOR89_BACKPACK) | defined(RUSHFPV_BACKPACK)
   #define WIFI_ENABLE 0
 #else
   #define WIFI_ENABLE 1
@@ -151,10 +155,14 @@ VrxBackpackConfig config;
   RUSHFPV_6G1 vrxModule;
 #elif defined(RUSHFPV_7G2_BACKPACK)
   RUSHFPV_7G2 vrxModule;
+#elif defined(RUSHFPV_5G8_DUAL_BACKPACK)
+  RUSH_VRX vrxModule;
 #elif defined(THOR67_BACKPACK)
   Thor67 vrxModule;
 #elif defined(THOR78_BACKPACK)
   Thor78 vrxModule;
+#elif defined(THOR89_BACKPACK)
+  Thor89 vrxModule;
 #elif defined(DEC1_SPOT_4G5_BACKPACK)
   Dec1Spot4G5 vrxModule;
 #elif defined(STEADYVIEW_BACKPACK)
@@ -526,7 +534,7 @@ void setup()
   vrxModule.Init();
   #if defined(HDZERO_BACKPACK)
     Serial.begin(VRX_UART_BAUD);
-  #elif defined(RX3364_BACKPACK) | defined(FS6075_BACKPACK) | defined(SK7200_BACKPACK) | defined(RUSHFPV_3G3_BACKPACK) | defined(RUSHFPV_3G8_BACKPACK) | defined(RUSHFPV_6G1_BACKPACK) | defined(RUSHFPV_7G2_BACKPACK) | defined(THOR78_BACKPACK)
+  #elif defined(RX3364_BACKPACK) | defined(FS6075_BACKPACK) | defined(SK7200_BACKPACK) | defined(RUSHFPV_3G3_BACKPACK) | defined(RUSHFPV_3G8_BACKPACK) | defined(RUSHFPV_6G1_BACKPACK) | defined(RUSHFPV_7G2_BACKPACK) | defined(THOR78_BACKPACK) | defined(RUSHFPV_6G1_BACKPACK) | defined(RUSHFPV_7G2_BACKPACK) | defined(THOR89_BACKPACK) | defined(RUSHFPV_BACKPACK)
     saveLastIndex = true;
     vrxModule.SendIndexCmd(config.GetIndex());
   #endif

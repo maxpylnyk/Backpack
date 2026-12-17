@@ -329,7 +329,11 @@ void SK7200::Init() {
     pinMode(PIN_MOSI, OUTPUT);
     pinMode(PIN_CLK, OUTPUT);
     pinMode(PIN_CS, OUTPUT);
-
+#if ENABLE_DISPLAY
+    pinMode(PIN_SDA, OUTPUT);
+    pinMode(PIN_SCL, OUTPUT);
+    display = new TM1650(PIN_SDA, PIN_SCL, 2);
+#endif
     digitalWrite(PIN_MOSI, HIGH);
     digitalWrite(PIN_CLK, HIGH);
     digitalWrite(PIN_CS, HIGH);
@@ -411,7 +415,15 @@ void SK7200::SendIndexCmd(uint8_t index) {
         firstChange = false;
     }
     writeChnl(index);
-
+#if ENABLE_DISPLAY
+	if (digitalRead(PIN_6G) == LOW) {
+		display->print(bands6G[index / 8], index % 8 + 1);
+	} else if (digitalRead(PIN_8G) == LOW) {
+		display->print(bands8G[index / 8], index % 8 + 1);
+	} else {
+		display->print(bands7G2[index / 8], index % 8 + 1);
+	}
+#endif
     prevChnl = index;
 }
 

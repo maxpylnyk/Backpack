@@ -27,6 +27,7 @@ const uint64_t restSeq[8] = {
     0x90458C8E0, 0xC84500600, 0xFA76300A2, 0x10CFA0337B
 };
 const char bands[4] = {'a', 'b', 'c', 'd'};
+const char bands5G8[7] = {'A', 'b', 'E', 'F', 'r', 'L', 'X'};
 
 class RUSHFPV_6G1 : public ModuleBase {
 public:

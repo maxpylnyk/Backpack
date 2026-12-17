@@ -2,6 +2,10 @@
 
 #include "module_base.h"
 #include <Arduino.h>
+
+#if ENABLE_DISPLAY
+    #include <TM1650.h>
+#endif
 /*
 #define MAX_DIGITS 20
 
@@ -48,6 +52,9 @@ public:
     void SendIndexCmd(uint8_t index);
 
 private:
+#if ENABLE_DISPLAY
+    TM1650* display;
+#endif
     bool firstChange = true;
     uint8_t prevChnl = UINT8_MAX;
     uint8_t size;
@@ -56,6 +63,10 @@ private:
     const uint32_t dly = 23;
     const uint32_t dlyWord = dly * 2;
     const uint32_t dlyInit = 256 - dly;
+    const char bands6G[4] = {'a', 'b', 'c', 'd'};
+    const char bands7G2[13] = {'A', 'b', 'E', 'F', 'r', 'P', 'H', 'u', 'a', 'b', 'c', 'd', 'e'};
+    const char bands8G[10] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'};
+
 
     void writeWord(uint64_t word);
     void writeChnl(uint8_t index);
